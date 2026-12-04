@@ -1,0 +1,14 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Dependências (caso o projeto evolua)
+node_modules/
+
+# Editores
+.vscode/
+.idea/

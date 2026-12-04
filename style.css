@@ -1,64 +1,326 @@
-.cabecario
-{
-    background-color: #447BA8;
-    padding: 0;
-    margin: 0;
+/* =====================================
+   VARIÁVEIS E CONFIGURAÇÕES GERAIS
+===================================== */
 
+:root {
+    --cor-primaria: #3d79a8;
+    --cor-primaria-escura: #285879;
+    --cor-texto: #1f2933;
+    --cor-fundo: #f4f6f8;
+    --cor-cartao: #ffffff;
+    --cor-borda: #d9e1e8;
+    --cor-sucesso: #1b7f3a;
+    --cor-perigo: #b3261e;
+    --raio: 10px;
+    --sombra: 0 2px 8px rgba(15, 39, 64, 0.08);
 }
 
-.cabecario h1 {
-    text-align: left;
+* {
+    box-sizing: border-box;
 }
 
-nav{
-    text-align: right;
-    font-family: Arial, Helvetica, sans-serif;
-
+[hidden] {
+    display: none !important;
 }
 
 body {
-
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #E9EDF2;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-button
-{
-    background-color: #3D79A8;
+body.sem-scroll {
+    overflow: hidden;
 }
+
+:focus-visible {
+    outline: 3px solid #1a5c8a;
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   CABEÇALHO
+===================================== */
+
+.cabecalho {
+    background: linear-gradient(135deg, #3d79a8, #2c5f88);
+    color: white;
+}
+
+.cabecalho-conteudo {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.cabecalho h1 {
+    font-size: 1.35rem;
+    margin: 0;
+}
+
+.cabecalho nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.cabecalho nav a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+
+/* =====================================
+   CONTAINER DAS SALAS
+===================================== */
+
+main {
+    flex: 1;
+}
+
+.container-sala {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.container-sala > h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 8px;
+    text-align: center;
+    color: #24425c;
+}
+
+
+/* =====================================
+   CARTÕES DAS SALAS
+===================================== */
 
 .salas {
-
-    background-color: #fff;
-    border-radius: 8px;
+    background-color: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
     padding: 20px;
-    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
 }
-
 
 .salas h3 {
-
- text-align: center;
-    
-}
-
-salas h2{
-
+    margin: 0;
+    font-size: 1.15rem;
     text-align: left;
+    color: #24425c;
+}
+
+.salas p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
 }
 
 
-.salas img{
+/* =====================================
+   IMAGENS
+===================================== */
 
-    
+.salas img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+
+/* =====================================
+   BOTÕES
+===================================== */
+
+button {
+    font: inherit;
+    background-color: var(--cor-primaria);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: var(--cor-primaria-escura);
+}
+
+.btn-agendar {
+    margin-top: auto;
+}
+
+
+/* =====================================
+   STATUS DAS SALAS
+===================================== */
+
+.status-sala {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: bold;
+}
+
+.status-sala.disponivel {
+    color: var(--cor-sucesso);
+    background-color: #e7f5ec;
+}
+
+.status-sala.ocupada {
+    color: var(--cor-perigo);
+    background-color: #fdecea;
+}
+
+
+/* =====================================
+   POPUP DE AGENDAMENTO
+===================================== */
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    padding: 20px;
+    background-color: rgba(15, 23, 42, 0.55);
+    justify-content: center;
     align-items: center;
-    height: 120px;
-
+    z-index: 1000;
 }
 
-.container-sala{
-
+.popup.aberto {
     display: flex;
-    justify-content: space-around;
-    gap: 2px;
+}
+
+.conteudo-popup {
+    background-color: white;
+    padding: 26px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.conteudo-popup h2 {
+    text-align: center;
+    color: var(--cor-primaria);
+    margin-top: 0;
+}
+
+#nome-sala {
+    text-align: center;
+    font-weight: bold;
+    color: #3e4c59;
+}
+
+
+/* =====================================
+   FORMULÁRIO
+===================================== */
+
+.conteudo-popup form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.conteudo-popup label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.conteudo-popup input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+    font: inherit;
+}
+
+.conteudo-popup input:focus {
+    border-color: var(--cor-primaria);
+}
+
+.mensagem-erro {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background-color: #fdecea;
+    color: var(--cor-perigo);
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+#fechar-popup {
+    background-color: #cc3333;
+}
+
+#fechar-popup:hover {
+    background-color: #992222;
+}
+
+
+/* =====================================
+   AVISO DE SUCESSO (TOAST)
+===================================== */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 40px);
+    padding: 14px 22px;
+    border-radius: 8px;
+    background-color: var(--cor-sucesso);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    z-index: 1100;
+}
+
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 600px) {
+    .cabecalho-conteudo {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .container-sala {
+        grid-template-columns: 1fr;
+        padding: 24px 16px 40px;
+    }
+
+    .cabecalho h1 {
+        font-size: 1.15rem;
+    }
 }

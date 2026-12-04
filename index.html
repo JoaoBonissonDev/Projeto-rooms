@@ -1,62 +1,194 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rooms </title>
 
+    <title>Rooms - Agendamento de Salas</title>
+    <meta name="description" content="Sistema simples de agendamento de salas de reunião: veja disponibilidade, capacidade e recursos e reserve sua sala.">
+    <meta name="theme-color" content="#3d79a8">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Rooms - Agendamento de Salas">
+    <meta property="og:description" content="Veja a disponibilidade das salas de reunião e agende a sua em poucos segundos.">
+    <meta property="og:image" content="./images/Sala Alfa.jpeg">
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
-
-
 </head>
+
 <body>
 
-<header>
-<div class="cabecario">
-<h1>Rooms - Agendamentos de Reunião</h1>
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <h1>Rooms - Agendamento de Reuniões</h1>
 
-<nav> Menu </nav>
-</div>
-</header>
-
-
-<main>
-
-    <div class="container-sala">
-<h1>Salas disponíveis para agendamento</h1>
-
-<div class="salas">
-<h2>Sala Alfa </h2>
-
-<img src="./images/Sala Alfa.jpeg" alt="Sala Alfa">
-<h3>Capacidade: 10 pessoas</h3>
-<h3>Recursos: TV, Ar-Condicionado, Videoconferência, Quadro Branco</h3>
-
-<button>Agendar</button>
-
-</div>
+            <nav aria-label="Navegação principal">
+                <a href="#salas">Salas</a>
+            </nav>
+        </div>
+    </header>
 
 
-<div class="salas">
-<img src="./images/Sala Beta.jpeg" alt="Sala Beta">
-<h3>Capacidade: 8 pessoas</h3>
-<h3>Recursos: TV, Ar-Condicionado, Viodeoconferência</h3>
+    <main>
+        <!-- CONTAINER DAS SALAS -->
+        <section id="salas" class="container-sala" aria-labelledby="titulo-salas">
 
-<button>Agendar</button>
-</div>
+            <h2 id="titulo-salas">Salas disponíveis para agendamento</h2>
 
-<div class="salas">
-    <img src="./images/Sala Gama.jpeg" alt="Sala Gama">
-    <h3>Capacidade: 5 pessoas</h3>
-    <h3>Recursos: Ar- Condicionado, Videoconfência</h3>
+            <!-- SALA ALFA -->
+            <article class="salas" data-sala="alfa">
+                <h3>Sala Alfa</h3>
 
-    <button>Agendar</button>
-</div>
-</div>
-</main>
+                <img
+                    src="./images/Sala Alfa.jpeg"
+                    alt="Sala Alfa com mesa de reunião, cadeiras e TV"
+                    width="600"
+                    height="448"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <p class="capacidade">Capacidade: 10 pessoas</p>
+                <p class="recursos">Recursos: TV, Ar-Condicionado, Videoconferência, Quadro Branco</p>
+
+                <span class="status-sala disponivel">🟢 Disponível</span>
+
+                <button type="button" class="btn-agendar" aria-haspopup="dialog">
+                    Agendar
+                </button>
+            </article>
+
+            <!-- SALA BETA -->
+            <article class="salas" data-sala="beta">
+                <h3>Sala Beta</h3>
+
+                <img
+                    src="./images/Sala Beta.jpeg"
+                    alt="Sala Beta com mesa de reunião, cadeiras e TV"
+                    width="600"
+                    height="448"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <p class="capacidade">Capacidade: 8 pessoas</p>
+                <p class="recursos">Recursos: TV, Ar-Condicionado, Videoconferência</p>
+
+                <span class="status-sala disponivel">🟢 Disponível</span>
+
+                <button type="button" class="btn-agendar" aria-haspopup="dialog">
+                    Agendar
+                </button>
+            </article>
+
+            <!-- SALA GAMA -->
+            <article class="salas" data-sala="gama">
+                <h3>Sala Gama</h3>
+
+                <img
+                    src="./images/Sala Gama.jpeg"
+                    alt="Sala Gama com mesa de reunião e cadeiras"
+                    width="600"
+                    height="448"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <p class="capacidade">Capacidade: 5 pessoas</p>
+                <p class="recursos">Recursos: Ar-Condicionado, Videoconferência</p>
+
+                <span class="status-sala disponivel">🟢 Disponível</span>
+
+                <button type="button" class="btn-agendar" aria-haspopup="dialog">
+                    Agendar
+                </button>
+            </article>
+
+        </section>
+    </main>
 
 
+    <!-- POPUP DE AGENDAMENTO -->
+    <div
+        id="popup-agendamento"
+        class="popup"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-popup"
+        aria-describedby="nome-sala"
+        aria-hidden="true"
+    >
+        <div class="conteudo-popup">
 
-    
+            <h2 id="titulo-popup">Agendar Sala</h2>
+
+            <!-- Nome da sala selecionada -->
+            <p id="nome-sala"></p>
+
+            <!-- FORMULÁRIO -->
+            <form id="form-agendamento" novalidate>
+
+                <label for="responsavel">Responsável:</label>
+                <input
+                    type="text"
+                    id="responsavel"
+                    name="responsavel"
+                    placeholder="Digite seu nome"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="data">Data:</label>
+                <input
+                    type="date"
+                    id="data"
+                    name="data"
+                    required
+                >
+
+                <label for="horario-inicio">Horário inicial:</label>
+                <input
+                    type="time"
+                    id="horario-inicio"
+                    name="horario-inicio"
+                    required
+                >
+
+                <label for="horario-fim">Horário final:</label>
+                <input
+                    type="time"
+                    id="horario-fim"
+                    name="horario-fim"
+                    required
+                >
+
+                <p id="mensagem-erro" class="mensagem-erro" role="alert" aria-live="assertive" hidden></p>
+
+                <button type="submit">
+                    Confirmar Agendamento
+                </button>
+
+                <button type="button" id="fechar-popup">
+                    Fechar
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- AVISO DE SUCESSO -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
 </body>
+
 </html>
