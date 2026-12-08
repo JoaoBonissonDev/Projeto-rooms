@@ -7,12 +7,17 @@ com **HTML, CSS e JavaScript puro**, sem dependências ou etapa de build.
 
 - Lista de salas com capacidade, recursos e status (disponível/ocupada).
 - Popup de agendamento com validação de campos.
+- Campos obrigatórios de responsável, telefone e e-mail.
+- Validação de e-mail exigindo `@` e domínio `.com`.
 - Bloqueio de datas passadas e de horário final menor que o inicial.
 - Detecção de conflito de horários na mesma sala e data.
 - Persistência das reservas no `localStorage` do navegador.
+- Card de confirmação com os dados do agendamento.
+- Geração de comprovante em PDF pela janela de impressão do navegador.
 - Status das salas atualizado a cada minuto e ao voltar para a aba.
 - Sincronização entre abas abertas.
 - Popup acessível: foco preso, fechamento com `ESC` ou clique fora.
+- Layout responsivo para celulares, incluindo áreas seguras e alvos de toque.
 
 ## Como rodar
 

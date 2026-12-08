@@ -26,11 +26,32 @@
         <div class="cabecalho-conteudo">
             <h1>Rooms - Agendamento de Reuniões</h1>
 
-            <nav aria-label="Navegação principal">
-                <a href="#salas">Salas</a>
-            </nav>
+            <button
+                type="button"
+                id="menu-flut"
+                class="menu-botao"
+                aria-label="Abrir menu"
+                aria-controls="menu-lateral"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
         </div>
     </header>
+
+    <!-- MENU LATERAL -->
+    <div id="menu-overlay" class="menu-overlay" aria-hidden="true"></div>
+
+    <nav id="menu-lateral" class="menu-lateral" aria-label="Navegação principal">
+        <button type="button" id="fechar-menu" class="menu-fechar" aria-label="Fechar menu">
+            ✕
+        </button>
+
+        <a href="#">Início</a>
+        <a href="#salas">Salas disponíveis</a>
+        <a href="#">Meus horários</a>
+        <a href="#">Perfil</a>
+    </nav>
 
 
     <main>
@@ -142,6 +163,28 @@
                     required
                 >
 
+                <label for="telefone">Telefone:</label>
+                <input
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    placeholder="(00) 00000-0000"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    required
+                >
+
+                <label for="email">E-mail:</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="nome@exemplo.com"
+                    autocomplete="email"
+                    inputmode="email"
+                    required
+                >
+
                 <label for="data">Data:</label>
                 <input
                     type="date"
@@ -177,6 +220,74 @@
                 </button>
 
             </form>
+
+        </div>
+    </div>
+
+
+    <!-- CONFIRMAÇÃO DO AGENDAMENTO -->
+    <div
+        id="modal-confirmacao"
+        class="popup"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-confirmacao"
+        aria-hidden="true"
+    >
+        <div class="conteudo-popup conteudo-confirmacao">
+
+            <span class="selo-confirmacao" aria-hidden="true">✓</span>
+
+            <h2 id="titulo-confirmacao">Agendamento confirmado</h2>
+
+            <p id="confirma-aviso" class="mensagem-aviso" hidden></p>
+
+            <div class="confirmacao-dados">
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Responsável</span>
+                    <span id="confirma-responsavel"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Telefone</span>
+                    <span id="confirma-telefone"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">E-mail</span>
+                    <span id="confirma-email"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Sala</span>
+                    <span id="confirma-sala"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Data</span>
+                    <span id="confirma-data"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Horário</span>
+                    <span id="confirma-horario"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Protocolo</span>
+                    <span id="confirma-protocolo"></span>
+                </p>
+            </div>
+
+            <div class="acoes-confirmacao">
+                <button type="button" id="baixar-pdf">
+                    Baixar comprovante em PDF
+                </button>
+
+                <button type="button" id="fechar-confirmacao">
+                    Fechar
+                </button>
+            </div>
 
         </div>
     </div>
