@@ -300,6 +300,17 @@
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
+    <!-- REGISTRAR SERVICE WORKER -->
+
+    <script>
+        if ("serviceWorker" in navigatior)
+    {
+        navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registrado"))
+        .catch(err => console.log("Erro no SW:", err));
+    }
+    </script>
+
 </body>
 
 </html>
