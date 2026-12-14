@@ -1,59 +1,321 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rooms - Agendamento de Reuniões</title>
 
+    <title>Rooms - Agendamento de Salas</title>
+
+    <!-- Manifest do PWA -->
+     <link rel="manifest" href="manifest.json">
+     <meta name="theme-color" content="#030A2B">
+
+    <meta name="description" content="Sistema simples de agendamento de salas de reunião: veja disponibilidade, capacidade e recursos e reserve sua sala.">
+    <meta name="theme-color" content="#3d79a8">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Rooms - Agendamento de Salas">
+    <meta property="og:description" content="Veja a disponibilidade das salas de reunião e agende a sua em poucos segundos.">
+    <meta property="og:image" content="./images/Sala Alfa.jpeg">
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
-
-
 </head>
+
 <body>
 
-<header>
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <h1>Rooms - Agendamento de Reuniões</h1>
+
+            <button
+                type="button"
+                id="menu-flut"
+                class="menu-botao"
+                aria-label="Abrir menu"
+                aria-controls="menu-lateral"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <!-- MENU LATERAL -->
+    <div id="menu-overlay" class="menu-overlay" aria-hidden="true"></div>
+
+    <nav id="menu-lateral" class="menu-lateral" aria-label="Navegação principal">
+        <button type="button" id="fechar-menu" class="menu-fechar" aria-label="Fechar menu">
+            ✕
+        </button>
+
+        <a href="#">Início</a>
+        <a href="#salas">Salas disponíveis</a>
+        <a href="#">Meus horários</a>
+        <a href="#">Perfil</a>
+    </nav>
 
 
+    <main>
+        <!-- CONTAINER DAS SALAS -->
+        <section id="salas" class="container-sala" aria-labelledby="titulo-salas">
 
-</header>
+            <h2 id="titulo-salas">Salas disponíveis para agendamento</h2>
+
+            <!-- SALA ALFA -->
+            <article class="salas" data-sala="alfa">
+                <h3>Sala Alfa</h3>
+
+                <img
+                    src="./images/Sala Alfa.jpeg"
+                    alt="Sala Alfa com mesa de reunião, cadeiras e TV"
+                    width="600"
+                    height="448"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <p class="capacidade">Capacidade: 10 pessoas</p>
+                <p class="recursos">Recursos: TV, Ar-Condicionado, Videoconferência, Quadro Branco</p>
+
+                <span class="status-sala disponivel">🟢 Disponível</span>
+
+                <button type="button" class="btn-agendar" aria-haspopup="dialog">
+                    Agendar
+                </button>
+            </article>
+
+            <!-- SALA BETA -->
+            <article class="salas" data-sala="beta">
+                <h3>Sala Beta</h3>
+
+                <img
+                    src="./images/Sala Beta.jpeg"
+                    alt="Sala Beta com mesa de reunião, cadeiras e TV"
+                    width="600"
+                    height="448"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <p class="capacidade">Capacidade: 8 pessoas</p>
+                <p class="recursos">Recursos: TV, Ar-Condicionado, Videoconferência</p>
+
+                <span class="status-sala disponivel">🟢 Disponível</span>
+
+                <button type="button" class="btn-agendar" aria-haspopup="dialog">
+                    Agendar
+                </button>
+            </article>
+
+            <!-- SALA GAMA -->
+            <article class="salas" data-sala="gama">
+                <h3>Sala Gama</h3>
+
+                <img
+                    src="./images/Sala Gama.jpeg"
+                    alt="Sala Gama com mesa de reunião e cadeiras"
+                    width="600"
+                    height="448"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <p class="capacidade">Capacidade: 5 pessoas</p>
+                <p class="recursos">Recursos: Ar-Condicionado, Videoconferência</p>
+
+                <span class="status-sala disponivel">🟢 Disponível</span>
+
+                <button type="button" class="btn-agendar" aria-haspopup="dialog">
+                    Agendar
+                </button>
+            </article>
+
+        </section>
+    </main>
 
 
-<main>
+    <!-- POPUP DE AGENDAMENTO -->
+    <div
+        id="popup-agendamento"
+        class="popup"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-popup"
+        aria-describedby="nome-sala"
+        aria-hidden="true"
+    >
+        <div class="conteudo-popup">
 
-<h1>Salas disponíveis para agendamento</h1>
+            <h2 id="titulo-popup">Agendar Sala</h2>
 
-<div>
-<h2>Sala Alfa </h2>
+            <!-- Nome da sala selecionada -->
+            <p id="nome-sala"></p>
 
-<img src="./images/Sala Alfa.jpeg" alt="Sala Alfa">
-<h3>Capacidade: 10 pessoas</h3>
-<h3>Recursos: TV, Ar-Condicionado, Videoconferência, Quadro Branco</h3>
+            <!-- FORMULÁRIO -->
+            <form id="form-agendamento" novalidate>
 
-<button>Agendar</button>
+                <label for="responsavel">Responsável:</label>
+                <input
+                    type="text"
+                    id="responsavel"
+                    name="responsavel"
+                    placeholder="Digite seu nome"
+                    autocomplete="name"
+                    required
+                >
 
-</div>
+                <label for="telefone">Telefone:</label>
+                <input
+                    type="tel"
+                    id="telefone"
+                    name="telefone"
+                    placeholder="(00) 00000-0000"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    required
+                >
+
+                <label for="email">E-mail:</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="nome@exemplo.com"
+                    autocomplete="email"
+                    inputmode="email"
+                    required
+                >
+
+                <label for="data">Data:</label>
+                <input
+                    type="date"
+                    id="data"
+                    name="data"
+                    required
+                >
+
+                <label for="horario-inicio">Horário inicial:</label>
+                <input
+                    type="time"
+                    id="horario-inicio"
+                    name="horario-inicio"
+                    required
+                >
+
+                <label for="horario-fim">Horário final:</label>
+                <input
+                    type="time"
+                    id="horario-fim"
+                    name="horario-fim"
+                    required
+                >
+
+                <p id="mensagem-erro" class="mensagem-erro" role="alert" aria-live="assertive" hidden></p>
+
+                <button type="submit">
+                    Confirmar Agendamento
+                </button>
+
+                <button type="button" id="fechar-popup">
+                    Fechar
+                </button>
+
+            </form>
+
+        </div>
+    </div>
 
 
-<div>
-<img src="./images/Sala Beta.jpeg" alt="Sala Beta">
-<h3>Capacidade: 8 pessoas</h3>
-<h3>Recursos: TV, Ar-Condicionado, Viodeoconferência</h3>
+    <!-- CONFIRMAÇÃO DO AGENDAMENTO -->
+    <div
+        id="modal-confirmacao"
+        class="popup"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-confirmacao"
+        aria-hidden="true"
+    >
+        <div class="conteudo-popup conteudo-confirmacao">
 
-<button>Agendar</button>
-</div>
+            <span class="selo-confirmacao" aria-hidden="true">✓</span>
 
-<div>
-    <img src="./images/Sala Gama.jpeg" alt="Sala Gama">
-    <h3>Capacidade: 5 pessoas</h3>
-    <h3>Recursos: Ar- Condicionado, Videoconfência</h3>
+            <h2 id="titulo-confirmacao">Agendamento confirmado</h2>
 
-    <button>Agendar</button>
-</div>
+            <p id="confirma-aviso" class="mensagem-aviso" hidden></p>
 
-</main>
+            <div class="confirmacao-dados">
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Responsável</span>
+                    <span id="confirma-responsavel"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Telefone</span>
+                    <span id="confirma-telefone"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">E-mail</span>
+                    <span id="confirma-email"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Sala</span>
+                    <span id="confirma-sala"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Data</span>
+                    <span id="confirma-data"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Horário</span>
+                    <span id="confirma-horario"></span>
+                </p>
+
+                <p class="linha-dado">
+                    <span class="rotulo-dado">Protocolo</span>
+                    <span id="confirma-protocolo"></span>
+                </p>
+            </div>
+
+            <div class="acoes-confirmacao">
+                <button type="button" id="baixar-pdf">
+                    Baixar comprovante em PDF
+                </button>
+
+                <button type="button" id="fechar-confirmacao">
+                    Fechar
+                </button>
+            </div>
+
+        </div>
+    </div>
 
 
+    <!-- AVISO DE SUCESSO -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-    
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+    <!-- REGISTRAR SERVICE WORKER -->
+
+    <script>
+        if ("serviceWorker" in navigatior)
+    {
+        navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registrado"))
+        .catch(err => console.log("Erro no SW:", err));
+    }
+    </script>
+
 </body>
+
 </html>
