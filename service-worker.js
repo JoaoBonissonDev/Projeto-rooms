@@ -6,11 +6,11 @@ self.addEventListener("install", event => {
                 "maniefest.json",
                 "script.js",
                 "style.css",
-                "./Images/Logo Rooms-512.png",
-                "./Images/Logo Rooms-192.png",
-                "./Images/Sala Alfa.jpeg",
-                "./Images/Sala Gama.jpeg",
-                "./Images/Sala Beta.jpeg",
+                "./images/Logo Rooms-512.png",
+                "./images/Logo Rooms-192.png",
+                "./images/Sala Alfa.jpeg",
+                "./images/Sala Gama.jpeg",
+                "./images/Sala Beta.jpeg",
             ]);
         })
     );
