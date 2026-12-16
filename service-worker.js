@@ -11,6 +11,7 @@ self.addEventListener("install", event => {
                 "./images/Sala Alfa.jpeg",
                 "./images/Sala Gama.jpeg",
                 "./images/Sala Beta.jpeg",
+                "./images/Logo Rooms-1024.png"
             ]);
         })
     );
